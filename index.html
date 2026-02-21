@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Min Nettbutikk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 0;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        header {
+            background: #111827;
+            color: #f9fafb;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .cart-indicator {
+            background: #f97316;
+            color: #111827;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 16px 40px;
+        }
+
+        h2 {
+            margin: 10px 0 16px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 4px 10px rgba(15,23,42,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #16a34a;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #f9fafb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #111827;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-outline:hover {
+            background: #e5e7eb;
+        }
+
+        /* Handlekurv-panel */
+        .cart-panel {
+            margin-top: 30px;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 4px 10px rgba(15,23,42,0.08);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .cart-items {
+            border-top: 1px solid #e5e7eb;
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 8px;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.9rem;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item span {
+            display: block;
+        }
+
+        .cart-item input[type="number"] {
+            width: 60px;
+            padding: 4px;
+        }
+
+        .cart-total {
+            text-align: right;
+            margin-top: 12px;
+            font-weight: 700;
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .empty-text {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 16px;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 640px) {
+            .cart-item {
+                grid-template-columns: 1.6fr 1fr;
+                grid-template-rows: auto auto;
+                grid-row-gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Min Nettbutikk</h1>
+    <button class="cart-indicator" onclick="scrollToCart()">
+        Handlekurv: <span id="cart-count">0</span> varer
+    </button>
+</header>
+
+<main>
+    <section>
+        <h2>Produkter</h2>
+        <div class="products" id="product-list">
+            <!-- Produkter genereres av JavaScript -->
+        </div>
+    </section>
+
+    <section class="cart-panel" id="cart-section">
+        <div class="cart-header">
+            <h2>Handlekurv</h2>
+            <button class="btn btn-outline" onclick="emptyCart()">Tøm handlekurv</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Handlekurv-linjer genereres av JavaScript -->
+        </div>
+        <p id="cart-empty" class="empty-text">Handlekurven er tom.</p>
+        <p class="cart-total">Total: <span id="cart-total">0</span> kr</p>
+        <div class="cart-actions">
+            <button class="btn btn-primary" onclick="checkout()">Gå til betaling</button>
+        </div>
+        <p style="font-size:0.8rem; color:#6b7280; margin-top:6px;">
+            (Her må du senere koble til ekte betaling, f.eks. Vipps, Stripe eller PayPal.)
+        </p>
+    </section>
+</main>
+
+<footer>
+    © <span id="year"></span> Min Nettbutikk – Alle rettigheter forbeholdt
+</footer>
+
+<script>
+    // Enkle produktdata – endre disse til dine egne produkter
+    const products = [
+        {
+            id: 1,
+            name: "Gaming Mus",
+            description: "Presis gaming-mus med RGB-lys og justerbar DPI.",
+            price: 399,
+            image: "https://via.placeholder.com/400x250?text=Gaming+Mus"
+        },
+        {
+            id: 2,
+            name: "Headset",
+            description: "Komfortabelt headset med god lyd til gaming og musikk.",
+            price: 599,
+            image: "https://via.placeholder.com/400x250?text=Headset"
+        },
+        {
+            id: 3,
+            name: "E‑bok: Tjen penger på nett",
+            description: "Digital guide med konkrete metoder for å tjene penger på nett.",
+            price: 249,
+            image: "https://via.placeholder.com/400x250?text=E-bok"
+        },
+        {
+            id: 4,
+            name: "Designpakke",
+            description: "Ikoner, bannere og grafikk du kan bruke i egne prosjekter.",
+            price: 199,
+            image: "https://via.placeholder.com/400x250?text=Design"
+        }
+    ];
+
+    const cart = {}; // { productId: quantity }
+
+    function renderProducts() {
+        const container = document.getElementById("product-list");
+        container.innerHTML = "";
+        products.forEach(p => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `
+                <img src="${p.image}" alt="${p.name}">
+                <div class="product-title">${p.name}</div>
+                <div class="product-desc">${p.description}</div>
+                <div class="product-bottom">
+                    <span class="price">${p.price} kr</span>
+                    <button class="btn btn-primary" onclick="addToCart(${p.id})">Legg i handlekurv</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function addToCart(productId) {
+        if (!cart[productId]) {
+            cart[productId] = 0;
+        }
+        cart[productId]++;
+        updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+        delete cart[productId];
+        updateCartUI();
+    }
+
+    function changeQuantity(productId, qty) {
+        const quantity = parseInt(qty, 10);
+        if (isNaN(quantity) || quantity <= 0) {
+            removeFromCart(productId);
+        } else {
+            cart[productId] = quantity;
+            updateCartUI();
+        }
+    }
+
+    function emptyCart() {
+        for (const id in cart) {
+            delete cart[id];
+        }
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const cartItemsDiv = document.getElementById("cart-items");
+        const cartEmptyText = document.getElementById("cart-empty");
+        const cartTotalSpan = document.getElementById("cart-total");
+        const cartCountSpan = document.getElementById("cart-count");
+
+        cartItemsDiv.innerHTML = "";
+
+        let total = 0;
+        let count = 0;
+
+        for (const id in cart) {
+            const product = products.find(p => p.id === parseInt(id, 10));
+            if (!product) continue;
+
+            const qty = cart[id];
+            const lineTotal = product.price * qty;
+            total += lineTotal;
+            count += qty;
+
+            const row = document.createElement("div");
+            row.className = "cart-item";
+            row.innerHTML = `
+                <span>${product.name}</span>
+                <span>${product.price} kr</span>
+                <span>
+                    <input type="number" min="1" value="${qty}" onchange="changeQuantity(${product.id}, this.value)">
+                </span>
+                <span>
+                    ${lineTotal} kr
+                    <button class="btn btn-outline" style="margin-left:6px; padding:4px 8px; font-size:0.75rem;" onclick="removeFromCart(${product.id})">X</button>
+                </span>
+            `;
+            cartItemsDiv.appendChild(row);
+        }
+
+        cartTotalSpan.textContent = total.toString();
+        cartCountSpan.textContent = count.toString();
+
+        cartEmptyText.style.display = count === 0 ? "block" : "none";
+    }
+
+    function scrollToCart() {
+        document.getElementById("cart-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function checkout() {
+        const total = document.getElementById("cart-total").textContent;
+        if (parseInt(total, 10) === 0) {
+            alert("Handlekurven er tom.");
+            return;
+        }
+
+        alert(
+            "Her kan du koble til ekte betaling.\n\n" +
+            "Total å betale: " + total + " kr\n\n" +
+            "Neste steg: legg inn lenke til Vipps, Stripe, PayPal eller egen checkout-side."
+        );
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts();
+    updateCartUI();
+</script>
+
+</body>
+</html>
